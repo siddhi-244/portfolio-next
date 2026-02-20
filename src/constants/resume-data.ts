@@ -116,6 +116,17 @@ export const resumeData = {
   ] as ResearchEntry[],
   projects: [
     {
+      name: "Fokus",
+      technologies: ["React 18", "Vite", "Chrome Extension Manifest V3", "Recharts", "Groq AI API"],
+      descriptionPoints: [
+        "Built an AI-powered Chrome extension that tracks browsing time, provides personalized productivity insights, and features Focus Mode to block distracting sites.",
+        "Integrated Groq AI for intelligent website categorization and an AI chat feature for analyzing browsing habits and productivity patterns.",
+        "Implemented streak tracking, daily goals, and visual dashboards with Recharts for comprehensive productivity analytics.",
+      ],
+      githubLink: "https://github.com/siddhi-244/fokus",
+      dataAiHint: "productivity tracker",
+    },
+    {
       name: "Calendar App",
       technologies: ["Java", "Swing", "Design Patterns"],
       descriptionPoints: [
