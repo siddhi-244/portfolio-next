@@ -70,19 +70,14 @@ export const resumeData = {
   },
   resumes: [
     {
-      name: "Backend",
+      name: "Software/Full-Stack Developer",
       url: "https://drive.google.com/file/d/12RumrolmOquxcBoVA7B3zZIaphhIeubN/view?usp=share_link",
-      description: "Backend, APIs & data pipelines",
+      description: "Backend, Full-Stack & Software Development",
     },
     {
-      name: "Frontend",
+      name: "Android Developer",
       url: "https://drive.google.com/file/d/16k3uqIjaVYAWdBWJ1nVfEAn4oStQccFL/view?usp=share_link",
-      description: "Frontend, UI & React ecosystem",
-    },
-    {
-      name: "Software Engineering",
-      url: "https://drive.google.com/file/d/12RumrolmOquxcBoVA7B3zZIaphhIeubN/view?usp=share_link",
-      description: "Full-stack software engineering",
+      description: "Android & Mobile Development",
     },
   ] as ResumeVariant[],
   experience: [
