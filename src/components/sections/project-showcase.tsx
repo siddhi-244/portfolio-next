@@ -28,11 +28,18 @@ export function ProjectShowcase() {
                 ))}
               </ul>
             </CardContent>
-            <CardFooter className="flex gap-4">
+            <CardFooter className="flex flex-wrap gap-4">
               {project.githubLink && (
                 <Button asChild variant="outline" className="text-accent border-accent hover:bg-accent/10">
                   <Link href={project.githubLink} target="_blank" rel="noopener noreferrer">
                     <Github className="mr-2 h-4 w-4" /> GitHub
+                  </Link>
+                </Button>
+              )}
+              {project.secondaryGithubLink && (
+                <Button asChild variant="outline" className="text-accent border-accent hover:bg-accent/10">
+                  <Link href={project.secondaryGithubLink} target="_blank" rel="noopener noreferrer">
+                    <Github className="mr-2 h-4 w-4" /> {project.secondaryGithubLabel ?? "Repo"}
                   </Link>
                 </Button>
               )}

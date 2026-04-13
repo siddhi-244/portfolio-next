@@ -38,7 +38,9 @@ export function ResearchSection() {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-foreground/80 leading-relaxed">{research.description}</p>
+              {research.description && (
+                <p className="text-foreground/80 leading-relaxed">{research.description}</p>
+              )}
               {research.labLink && (
                 <div className="mt-4">
                   <Button asChild variant="outline" size="sm">

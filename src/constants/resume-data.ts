@@ -14,9 +14,11 @@ export interface ProjectEntry {
   technologies: string[];
   descriptionPoints: string[];
   githubLink?: string;
+  secondaryGithubLink?: string;
+  secondaryGithubLabel?: string;
   liveLink?: string;
-  image: string;
-  dataAiHint: string;
+  image?: string;
+  dataAiHint?: string;
 }
 
 export interface EducationInstance {
@@ -28,13 +30,13 @@ export interface EducationInstance {
 
 export interface SkillCategory {
   title: string;
-  skills: { name: string; icon?: LucideIcon | string }[]; // string for custom SVG path or simple text
+  skills: { name: string; icon?: LucideIcon | string }[];
 }
 
 export interface ContactLink {
   name: string;
   url: string;
-  iconName: string; // To be mapped to LucideIcon component
+  iconName: string;
 }
 
 export interface ResearchEntry {
@@ -55,73 +57,99 @@ export interface ResumeVariant {
 
 export const resumeData = {
   name: "Siddhi Bhanushali",
-  jobTitle: "Software Developer",
+  jobTitle: "Software Engineer",
   profilePicture: "https://avatars.githubusercontent.com/u/69195262?v=4",
   profilePictureAiHint: "professional portrait",
   introduction:
-    "A passionate and results-oriented Software Developer with expertise in building scalable web and mobile applications. Proven ability to integrate cutting-edge technologies and optimize system performance.",
+    "Software engineer focused on full-stack delivery across web and mobile: React and Next.js frontends, Node and Go services, Laravel and Python backends, and cloud-native pipelines. I care about reliable APIs, thoughtful UX, and shipping maintainable systems.",
   contact: {
-    email: "siddhi.bhanushali@outlook.com",
+    email: "bhanushali.sid@northeastern.edu",
     github: "https://github.com/siddhi-244",
     linkedin: "https://www.linkedin.com/in/siddhi-bhanushali/",
     twitter: "https://x.com/SiddhiBhan85884",
   },
   resumes: [
     {
-      name: "Software/Full-Stack Developer",
+      name: "Backend",
       url: "https://drive.google.com/file/d/12RumrolmOquxcBoVA7B3zZIaphhIeubN/view?usp=share_link",
-      description: "Backend, Full-Stack & Software Development",
+      description: "Backend, APIs & data pipelines",
     },
     {
-      name: "Android Developer",
+      name: "Frontend",
       url: "https://drive.google.com/file/d/16k3uqIjaVYAWdBWJ1nVfEAn4oStQccFL/view?usp=share_link",
-      description: "Android & Mobile Development",
+      description: "Frontend, UI & React ecosystem",
+    },
+    {
+      name: "Software Engineering",
+      url: "https://drive.google.com/file/d/12RumrolmOquxcBoVA7B3zZIaphhIeubN/view?usp=share_link",
+      description: "Full-stack software engineering",
     },
   ] as ResumeVariant[],
   experience: [
     {
       company: "Sellergize Web Technology Services",
-      role: "Developer",
+      role: "Software Developer",
       location: "Mumbai, India",
-      duration: "June 2023 - July 2025",
+      duration: "June 2023 – July 2025",
       achievements: [
-        "Built Crawlmate, an AI-powered web scraping platform using Python and Laravel, reducing team size from 7 to 2 engineers through automation.",
-        "Developed an OpenAI-based content automation platform, cutting manual validation by 40% with smart prompt engineering.",
-        "Created a custom Android browser with Kotlin and Jetpack Compose featuring tab groups, bookmarks, and real-time coupon application via JS bridge.",
+        "Built an AI-assisted web data acquisition platform (Python, Laravel, Selenium, OpenAI), reducing dedicated scraping staffing by ~80%.",
+        "Designed a distributed Pub/Sub pipeline with idempotent MySQL writes and automated retry logic.",
+        "Delivered Go REST APIs for a production Android browser, keeping responses under 100ms for 10K+ daily active users.",
+        "Shipped internal dashboards and tooling in Laravel Blade and React/Vue for configuration, live status, and auditing.",
       ],
-      skillsUsed: ["Kotlin", "Python", "PHP", "Golang", "Android", "Jetpack Compose", "Laravel", "Google Pub/Sub"],
+      skillsUsed: [
+        "Python",
+        "PHP",
+        "Go",
+        "Laravel",
+        "Vue.js",
+        "React",
+        "MySQL",
+        "Google Cloud Pub/Sub",
+        "OpenAI API",
+        "Selenium",
+        "REST APIs",
+      ],
     },
     {
       company: "Tala",
       role: "Software Engineering Intern",
-      location: "Bengaluru, India",
-      duration: "February 2023 - May 2023",
+      location: "Gurgaon, India",
+      duration: "February 2023 – May 2023",
       achievements: [
-        "Secured backend endpoints using Java and Dropwizard, and automated cron job deployments with AWS Lambda.",
-        "Optimized Razorpay payment integration for smoother transaction processing and improved reliability.",
+        "Secured backend REST APIs using Java and Dropwizard with authentication filters, reducing unauthorized access risk and improving API reliability.",
+        "Streamlined Razorpay payment processing by refactoring callback handlers and adding retry mechanisms, cutting failed transaction reconciliation by 20%.",
+        "Automated scheduled workflows with AWS Lambda and cron triggers; resolved 15+ production issues and wrote system documentation that reduced onboarding time by about 30%.",
       ],
       skillsUsed: ["Java", "Dropwizard", "AWS Lambda", "PostgreSQL"],
     },
   ],
   research: [
     {
-      lab: "TEA Lab (Technology, Equity, and Accessibility)",
+      lab: "Northeastern University – D'Amore-McKim School of Business",
+      role: "Research Assistant",
+      supervisor: "Prof. Anand Nair",
+      location: "Boston, MA",
+      duration: "February 2026 – Present",
+      description: "",
+    },
+    {
+      lab: "Northeastern University – TEA Lab",
       role: "Research Assistant",
       supervisor: "Prof. Maitraye Das",
-      location: "Northeastern University, Boston",
+      location: "Boston, MA",
       duration: "January 2026 – Present",
-      description: "Conducting research on technology, equity, and accessibility to make computing more inclusive for people with disabilities.",
-      labLink: "https://tealab.sites.northeastern.edu/our-team/",
+      description: "",
     },
   ] as ResearchEntry[],
   projects: [
     {
       name: "Fokus",
-      technologies: ["React 18", "Vite", "Chrome Extension Manifest V3", "Recharts", "Groq AI API"],
+      technologies: ["React", "TypeScript", "Vite", "Chrome Extension (Manifest V3)", "Groq API", "Service Worker"],
       descriptionPoints: [
-        "Built an AI-powered Chrome extension that tracks browsing time, provides personalized productivity insights, and features Focus Mode to block distracting sites.",
-        "Integrated Groq AI for intelligent website categorization and an AI chat feature for analyzing browsing habits and productivity patterns.",
-        "Implemented streak tracking, daily goals, and visual dashboards with Recharts for comprehensive productivity analytics.",
+        "Built a Chrome extension with a Manifest V3 service worker persisting browsing data about every 30 seconds, analyzing patterns across 100+ sites for personalized productivity insights.",
+        "Implemented Focus Mode blocking 15+ distracting sites, streak tracking (including long-running streaks), and Groq LLaMA 3.1–powered chat grounded in local usage data.",
+        "Delivered a multi-surface UI (popup and dashboard) with productivity charts, daily goals, and cross-context state sync via the Chrome Storage API.",
       ],
       githubLink: "https://github.com/siddhi-244/fokus",
       dataAiHint: "productivity tracker",
@@ -131,28 +159,28 @@ export const resumeData = {
       technologies: ["Java", "Swing", "Design Patterns"],
       descriptionPoints: [
         "Implemented a Java calendar application with GUI and CLI support, featuring a finite state machine–based parser for calendar and event commands.",
-        "Integrated parser logic with backend scheduling and Swing UI to support event creation, editing (instance/series), copying, and querying."
+        "Integrated parser logic with backend scheduling and Swing UI to support event creation, editing (instance/series), copying, and querying.",
       ],
       githubLink: "https://github.com/siddhi-244/calendar-app",
+      dataAiHint: "calendar application",
     },
     {
       name: "EduConnect",
-      technologies: ["NextJs, Firebase, TypeScript"],
+      technologies: ["Next.js", "TypeScript", "Firebase"],
       descriptionPoints: [
-        "Developed EduConnect, a real-time class scheduling web app using Next.js, TypeScript, and Firebase, enabling seamless interaction and role-based booking between students and teachers.",
-        "Architected and integrated Firebase Database for dynamic slot management, ensuring instant updates, conflict prevention, and a responsive cross-platform user experience.",
-        "Implemented role-based access control, allowing students to book slots with teachers and teachers to manage their availability, enhancing user experience and system efficiency.",
+        "Launched a tutoring platform on Vercel with Firebase Auth and Firestore, enabling real-time sync and secure role-based access for students and teachers.",
+        "Architected a slot-booking system with Firestore transactions for atomic updates and conflict-free reservations, with responsive role-specific UIs.",
       ],
       githubLink: "https://github.com/siddhi-244/EduConnect",
       liveLink: "https://edu-connect-lac.vercel.app/",
-      dataAiHint: "Calendly for Stduents and Teachers",
+      dataAiHint: "tutor scheduling platform",
     },
     {
       name: "ExpenseVue",
-      technologies: ["ReactJS"],
+      technologies: ["React"],
       descriptionPoints: [
-        "Engineered a robust expense tracker enabling seamless expense addition and year-based filtering, improving categorization efficiency.",
-        "Implemented visual chart representation for monthly expenses, enhancing data comprehension and visualization.",
+        "Engineered an expense tracker with smooth expense entry and year-based filtering, improving categorization efficiency.",
+        "Implemented chart views for monthly expenses to make spending patterns easier to understand.",
       ],
       githubLink: "https://github.com/siddhi-244/ExpenseVue",
       liveLink: "https://siddhi-244.github.io/Expense-Tracker/",
@@ -162,81 +190,108 @@ export const resumeData = {
       name: "GitTrackr",
       technologies: ["JavaScript", "GitHub API"],
       descriptionPoints: [
-        "Created a GitHub user tracker website for exploring and tracking users, accessing comprehensive stats.",
-        "Designed a user-friendly interface for seamless navigation of GitHub profiles for detailed insights.",
+        "Created a GitHub profile explorer for discovering users and viewing repository and activity stats.",
+        "Designed a straightforward UI for browsing profiles and drilling into contribution insights.",
       ],
       githubLink: "https://github.com/siddhi-244/GitTrackr",
       liveLink: "https://siddhi-244.github.io/FindMe/",
-      dataAiHint: "code analytics",
+      dataAiHint: "GitHub analytics",
     },
   ],
   education: [
     {
       institution: "Northeastern University",
-      degree: "Master of Science (MS), Computer Science",
+      degree:
+        "Master of Science (MS), Computer Science — Coursework: Object-Oriented Design, Web Application Development, Algorithms",
       duration: "September 2025 – May 2027",
-      gpa: "4/4",
+      gpa: "4.0/4.0",
     },
     {
       institution: "University of Mumbai",
       degree: "Bachelor of Engineering (B.E), Computer Engineering",
       duration: "August 2019 – May 2023",
-      gpa : "3.8/4"
+      gpa: "3.8/4.0",
     },
   ],
-  technicalSkillsText: "Programming Languages: Kotlin, C++, Javascript, Typescript, Python, PHP, Java. Frameworks: Android, Room, Jetpack Compose, Flutter, Bootstrap, JQuery, Express, Dropwizard, SpringBoot, Hibernate, Reactjs, Nodejs, Laravel, Google Cloud Pub/Sub. Databases: MySQL, PostgreSQL, MongoDB, Firebase, SQLLite. Familiar: AWS, Redis, Django, Kafka. Tools: Intellij IDEA, Git, Docker, Postman, Visual Studio Code, Android Studio, CI/CD pipelines. Core Concepts: Object-Oriented Programming, Data Structures and Algorithms, Database Management Systems, Microservices, Low level design, REST APIs.",
+  technicalSkillsText:
+    "Languages: Java, Python, PHP, Go, Kotlin, JavaScript, TypeScript. Frontend: React.js, Next.js, TypeScript, Tailwind CSS, Zustand, Redux, Vue.js, HTML5, CSS3, responsive design. Backend & APIs: Node.js, Express.js, FastAPI, Pydantic, Laravel, Dropwizard, REST API design. Mobile: Android (Kotlin, Jetpack Compose, Android SDK). Data: PostgreSQL, MySQL, MongoDB, SQLite, Firebase, Supabase. Cloud & infra: Google Cloud Pub/Sub, AWS (Lambda, EC2, SNS), Docker, Elasticsearch. Tools: Git, GitHub, Jira, Vite, Webpack, Postman, Figma, Chrome DevTools. Practices: Agile/Scrum, code review, testing (Jest, React Testing Library), prompt engineering with OpenAI, Groq, and Gemini APIs.",
   skills: [
     {
-      title: "Programming Languages",
+      title: "Languages",
       skills: [
-        { name: "Kotlin" }, { name: "C++" }, { name: "JavaScript" }, { name: "TypeScript" },
-        { name: "Python" }, { name: "PHP" }, { name: "Java" },
+        { name: "Java" },
+        { name: "Python" },
+        { name: "PHP" },
+        { name: "Go" },
+        { name: "Kotlin" },
+        { name: "JavaScript" },
+        { name: "TypeScript" },
       ],
     },
     {
-      title: "Frameworks & Libraries",
+      title: "Frontend",
       skills: [
-        { name: "Android" }, { name: "Room" }, { name: "Jetpack Compose" }, { name: "Flutter" },
-        { name: "Bootstrap" }, { name: "jQuery" }, { name: "Express.js" }, { name: "Dropwizard" },
-        { name: "Spring Boot" }, { name: "Hibernate" }, { name: "React.js" }, { name: "Node.js" },
-        { name: "Laravel" }, { name: "Google Cloud Pub/Sub" },
+        { name: "React.js" },
+        { name: "Next.js" },
+        { name: "Vue.js" },
+        { name: "Tailwind CSS" },
+        { name: "Zustand" },
+        { name: "Redux" },
+        { name: "HTML5" },
+        { name: "CSS3" },
       ],
     },
     {
-      title: "Databases",
+      title: "Backend & APIs",
       skills: [
-        { name: "MySQL" }, { name: "PostgreSQL" }, { name: "MongoDB" },
-        { name: "Firebase" }, { name: "SQLite" }, { name: "NoSQL" }
+        { name: "Node.js" },
+        { name: "Express.js" },
+        { name: "FastAPI" },
+        { name: "Laravel" },
+        { name: "Dropwizard" },
+        { name: "REST API Design" },
       ],
     },
     {
-      title: "Familiar With",
+      title: "Mobile",
+      skills: [{ name: "Android" }, { name: "Jetpack Compose" }, { name: "Kotlin" }],
+    },
+    {
+      title: "Data & Cloud",
       skills: [
-        { name: "AWS" }, { name: "Redis" }, { name: "Django" }, { name: "Kafka" },
+        { name: "PostgreSQL" },
+        { name: "MySQL" },
+        { name: "MongoDB" },
+        { name: "SQLite" },
+        { name: "Firebase" },
+        { name: "Supabase" },
+        { name: "Google Cloud Pub/Sub" },
+        { name: "AWS Lambda" },
+        { name: "Docker" },
       ],
     },
     {
-      title: "Tools",
+      title: "Tools & Practices",
       skills: [
-        { name: "IntelliJ IDEA" }, { name: "Git" }, { name: "Docker" }, { name: "Postman" },
-        { name: "VS Code" }, { name: "Android Studio" }, { name: "CI/CD Pipelines" },
-      ],
-    },
-    {
-      title: "Core Concepts",
-      skills: [
-        { name: "OOP" }, { name: "DSA" }, { name: "DBMS" },
-        { name: "Microservices" }, { name: "Low-Level Design" }, { name: "REST APIs" },
+        { name: "Git" },
+        { name: "GitHub" },
+        { name: "Jira" },
+        { name: "Vite" },
+        { name: "Postman" },
+        { name: "Agile/Scrum" },
+        { name: "Jest" },
+        { name: "React Testing Library" },
       ],
     },
   ],
   achievements: [
-    "Independently initiated and developed an internal data pipeline project in my second week at Sellergize Web Technology Services, powering data utilization for three key company initiatives and streamlining cross-project operations.",
-    "Winner of Diversion2k22 and Diversion2k23.",
+    "Most Impactful Solution winner at SheHacks '26.",
+    "Winner of Diversion 2K22 and Diversion 2K23.",
+    "Independently initiated an internal data pipeline early in tenure at Sellergize Web Technology Services, supporting multiple company initiatives and cross-team workflows.",
     "MLH Prep Fellow 2022.",
-    "Among top mentors for OpenCode 2022 and Social Summer of Code'22.",
-    "Among top 15 contributors  in Letsgrowmore summer of code which had more than 4000+ participants.",
-    "Top Project Admin in Hack Club RAIT Summer of Code'22."
+    "Among top mentors for OpenCode 2022 and Social Summer of Code '22.",
+    "Among the top 15 contributors in LetsGrowMore Summer of Code (4000+ participants).",
+    "Top Project Admin in Hack Club RAIT Summer of Code '22.",
   ],
 };
 
