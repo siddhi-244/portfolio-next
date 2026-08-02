@@ -33,11 +33,13 @@ export function ExperienceTimeline() {
                 </div>
               </CardHeader>
               <CardContent>
-                <ul className="list-disc list-outside space-y-2 pl-5 text-foreground/80">
-                  {exp.achievements.map((ach, i) => (
-                    <li key={i}>{ach}</li>
-                  ))}
-                </ul>
+                {exp.achievements.length > 0 && (
+                  <ul className="list-disc list-outside space-y-2 pl-5 text-foreground/80">
+                    {exp.achievements.map((ach, i) => (
+                      <li key={i}>{ach}</li>
+                    ))}
+                  </ul>
+                )}
                 {exp.skillsUsed && exp.skillsUsed.length > 0 && (
                   <div className="mt-4">
                     <h4 className="font-semibold text-sm mb-2 text-primary">Skills Used:</h4>

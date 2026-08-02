@@ -49,12 +49,6 @@ export interface ResearchEntry {
   labLink?: string;
 }
 
-export interface ResumeVariant {
-  name: string;
-  url: string;
-  description: string;
-}
-
 export const resumeData = {
   name: "Siddhi Bhanushali",
   jobTitle: "Software Engineer",
@@ -68,19 +62,14 @@ export const resumeData = {
     linkedin: "https://www.linkedin.com/in/siddhi-bhanushali/",
     twitter: "https://x.com/SiddhiBhan85884",
   },
-  resumes: [
-    {
-      name: "Software/Full-Stack Developer",
-      url: "https://drive.google.com/file/d/12RumrolmOquxcBoVA7B3zZIaphhIeubN/view?usp=share_link",
-      description: "Backend, Full-Stack & Software Development",
-    },
-    {
-      name: "Android Developer",
-      url: "https://drive.google.com/file/d/16k3uqIjaVYAWdBWJ1nVfEAn4oStQccFL/view?usp=share_link",
-      description: "Android & Mobile Development",
-    },
-  ] as ResumeVariant[],
   experience: [
+    {
+      company: "Clear Lakes Dental",
+      role: "Software Engineer Intern",
+      location: "Minneapolis–St. Paul, MN",
+      duration: "June 2026 – Present",
+      achievements: [],
+    },
     {
       company: "Sellergize Web Technology Services",
       role: "Software Developer",
@@ -133,11 +122,22 @@ export const resumeData = {
       role: "Research Assistant",
       supervisor: "Prof. Maitraye Das",
       location: "Boston, MA",
-      duration: "January 2026 – Present",
+      duration: "January 2026 – April 2026",
       description: "",
     },
   ] as ResearchEntry[],
   projects: [
+    {
+      name: "PinkSlip",
+      technologies: ["React", "FastAPI", "Python", "Gemini 2.5 Flash (Search Grounding)"],
+      descriptionPoints: [
+        "Built an AI-powered tool in a 48-hour hackathon that scans an Amazon cart or wishlist, flags items priced higher due to gendered marketing (\"pink tax\"), and surfaces cheaper men's/unisex alternatives using Gemini's search-grounded model.",
+        "Led full-stack integration, wiring the recommendation pipeline into a FastAPI backend and building out the React frontend, including charts and accessibility features.",
+        "Won \"Most Impactful Solution\" at SheHacks '26 (Northeastern University).",
+      ],
+      githubLink: "https://github.com/SHEHACK26/shehack26-final-submissions-team-4",
+      dataAiHint: "gendered pricing detector",
+    },
     {
       name: "Fokus",
       technologies: ["React", "TypeScript", "Vite", "Chrome Extension (Manifest V3)", "Groq API", "Service Worker"],
@@ -191,6 +191,25 @@ export const resumeData = {
       githubLink: "https://github.com/siddhi-244/GitTrackr",
       liveLink: "https://siddhi-244.github.io/FindMe/",
       dataAiHint: "GitHub analytics",
+    },
+    {
+      name: "Embellish",
+      technologies: ["HTML", "CSS", "JavaScript"],
+      descriptionPoints: [
+        "Maintain an open-source library of reusable styled UI components built for Hacktoberfest, now at 38 GitHub stars — the most-starred project in my portfolio.",
+        "Focused on contributor experience over any single feature: clear contribution guidelines and small, well-scoped \"good first issue\" components to keep the repo approachable for first-time open-source contributors.",
+      ],
+      githubLink: "https://github.com/siddhi-244/Embellish",
+      dataAiHint: "open source component library",
+    },
+    {
+      name: "Job Alert Bot",
+      technologies: ["Python", "GitHub Actions", "Telegram API"],
+      descriptionPoints: [
+        "Built an automated job-search tool that pulls job postings, scores them against a candidate profile, and pushes match alerts to Telegram.",
+        "Runs on a GitHub Actions cron schedule every 2 hours during waking hours, with secrets-based credentials and a manual-trigger option.",
+      ],
+      dataAiHint: "job search automation",
     },
   ],
   education: [
@@ -281,7 +300,7 @@ export const resumeData = {
   ],
   achievements: [
     "Most Impactful Solution winner at SheHacks '26.",
-    "Winner of Diversion 2K22 and Diversion 2K23.",
+    "Winner, Diversion 2022.",
     "Independently initiated an internal data pipeline early in tenure at Sellergize Web Technology Services, supporting multiple company initiatives and cross-team workflows.",
     "MLH Prep Fellow 2022.",
     "Among top mentors for OpenCode 2022 and Social Summer of Code '22.",

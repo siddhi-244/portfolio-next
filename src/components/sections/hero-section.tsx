@@ -2,14 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { resumeData } from '@/constants/resume-data';
-import { Github, Linkedin, Mail, Download, ArrowRight, ArrowUp, ArrowUpDown, ArrowDown, Twitter } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowRight, ArrowUp, ArrowUpDown, Twitter } from 'lucide-react';
 import { SectionWrapper } from '@/components/ui/section-wrapper';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 export function HeroSection() {
   return (
@@ -26,28 +20,6 @@ export function HeroSection() {
             <p className="text-lg text-foreground/80 leading-relaxed">
               {resumeData.introduction}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="lg" className="shadow-lg hover:shadow-accent/30 transition-shadow">
-                    <ArrowDown className="mr-2 h-5 w-5" /> Download Resume
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start">
-                  {resumeData.resumes.map((resume, index) => (
-                    <DropdownMenuItem key={index} asChild>
-                      <Link href={resume.url} target="_blank" rel="noopener noreferrer" className="cursor-pointer">
-                        <Download className="mr-2 h-4 w-4" />
-                        <div className="flex flex-col">
-                          <span className="font-medium">{resume.name}</span>
-                          <span className="text-xs text-muted-foreground">{resume.description}</span>
-                        </div>
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
             <div className="flex justify-center md:justify-start space-x-4 pt-4">
               <Link href={resumeData.contact.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
                 <Button variant="ghost" size="icon" className="text-accent hover:text-primary">
