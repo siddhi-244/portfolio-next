@@ -1,0 +1,15 @@
+'use client';
+
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+// Register once, client side only.
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger, useGSAP);
+}
+
+export { gsap, ScrollTrigger, useGSAP };
+
+export const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+export const FULL_MOTION = '(prefers-reduced-motion: no-preference)';

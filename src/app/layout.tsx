@@ -1,29 +1,34 @@
-import type {Metadata} from 'next';
+import type { Metadata, Viewport } from 'next';
+import { JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import { resumeData } from '@/constants/resume-data';
 import './globals.css';
-import { Toaster } from "@/components/ui/toaster";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: "Siddhi's Portfolio",
-  description: 'Portfolio of Siddhi Bhanushali, Software Developer.',
+  title: `${resumeData.name} · ${resumeData.jobTitle}`,
+  description: resumeData.introduction,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: '#07090A',
+  colorScheme: 'dark',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
-      </head>
-      <body className="font-body antialiased">
-        {children}
-        <Toaster />
-      </body>
+    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,29 +1,31 @@
-import { Navbar } from '@/components/layout/navbar';
-import { Footer } from '@/components/layout/footer';
-import { HeroSection } from '@/components/sections/hero-section';
-import { ExperienceTimeline } from '@/components/sections/experience-timeline';
-import { ResearchSection } from '@/components/sections/research-section';
-import { ProjectShowcase } from '@/components/sections/project-showcase';
-import { SkillsSection } from '@/components/sections/skills-section';
-import { EducationDetails } from '@/components/sections/education-details';
-import { AchievementsSection } from '@/components/sections/achievements-section';
-import { ContactInformation } from '@/components/sections/contact-information';
+import { AskTerminal } from '@/components/portfolio/ask-terminal';
+import { ContactSection } from '@/components/portfolio/contact-section';
+import { ExperienceSection } from '@/components/portfolio/experience-section';
+import { Hero } from '@/components/portfolio/hero';
+import { MetricsStrip } from '@/components/portfolio/metrics-strip';
+import { ProjectsSection } from '@/components/portfolio/projects-section';
+import { SiteHeader } from '@/components/portfolio/site-header';
+import { SkillsSection } from '@/components/portfolio/skills-section';
 
 export default function PortfolioPage() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Navbar />
-      <main className="flex-grow">
-        <HeroSection />
-        <ExperienceTimeline />
-        <ResearchSection />
-        <ProjectShowcase />
+    <>
+      <a
+        href="#ask"
+        className="sr-only z-50 rounded-md bg-mint px-4 py-2 font-semibold text-mint-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to the terminal
+      </a>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <MetricsStrip />
+        <AskTerminal />
+        <ProjectsSection />
+        <ExperienceSection />
         <SkillsSection />
-        <EducationDetails />
-        <AchievementsSection />
-        <ContactInformation />
       </main>
-      <Footer />
-    </div>
+      <ContactSection />
+    </>
   );
 }
