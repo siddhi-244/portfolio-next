@@ -216,7 +216,7 @@ export const resumeData = {
   contact: {
     github: "https://github.com/siddhi-244",
     linkedin: "https://www.linkedin.com/in/siddhi-bhanushali/",
-    twitter: "https://x.com/SiddhiBhan85884",
+    twitter: "https://x.com/siddhidoesdev",
   },
   experience: [
     {
