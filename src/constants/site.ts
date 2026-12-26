@@ -3,32 +3,15 @@
  * education, skills, achievements, contact) lives in ./resume-data.ts; nothing here restates it.
  */
 
-export type ProjectCategory = 'ai' | 'fullstack' | 'systems';
-
-export const projectFilters: { id: 'all' | ProjectCategory; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'ai', label: 'AI & ML' },
-  { id: 'fullstack', label: 'Full-Stack' },
-  { id: 'systems', label: 'Systems & OSS' },
-];
-
 /**
  * Keyed by project name in resume-data. Every project gets the same card; a badge is a small label.
  * `hidden` keeps a project in resume-data but off the site; `last` moves it to the end of the list.
  */
-export const projectMeta: Record<
-  string,
-  { categories: ProjectCategory[]; badge?: string; hidden?: boolean; last?: boolean }
-> = {
-  Overreach: { categories: ['ai', 'systems'] },
-  PinkSlip: { categories: ['ai', 'fullstack'], badge: "SheHacks '26 winner" },
-  Fokus: { categories: ['ai', 'fullstack'] },
-  'Calendar App': { categories: ['systems'], last: true },
-  EduConnect: { categories: ['fullstack'] },
-  ExpenseVue: { categories: ['fullstack'] },
-  GitTrackr: { categories: ['fullstack'] },
-  Embellish: { categories: ['systems'], badge: '★ 38 stars' },
-  'Job Alert Bot': { categories: ['ai', 'systems'], hidden: true },
+export const projectMeta: Record<string, { badge?: string; hidden?: boolean; last?: boolean }> = {
+  PinkSlip: { badge: "SheHacks '26 winner" },
+  Embellish: { badge: '★ 38 stars' },
+  'Calendar App': { last: true },
+  'Job Alert Bot': { hidden: true },
 };
 
 export const location = 'Boston, MA';
@@ -36,7 +19,7 @@ export const location = 'Boston, MA';
 /**
  * Numbers strip, picked to read at a glance for recruiters and non-technical visitors.
  * Sources: experience dates (Tala Feb–May 2023, Sellergize June 2023–July 2025, Clear Lakes Dental
- * June 2026–present, so "2+" stays true), Siddhi's LinkedIn follower count as she gave it
+ * June–December 2026, about 2.5 years in all), Siddhi's LinkedIn follower count as she gave it
  * in December 2026 (7.31K; update it here), the two wins in achievements (SheHacks '26, Diversion 2022),
  * and the Northeastern GPA.
  */

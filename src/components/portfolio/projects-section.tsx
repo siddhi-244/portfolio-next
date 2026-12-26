@@ -1,18 +1,15 @@
 'use client';
 
 import * as Dialog from '@radix-ui/react-dialog';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import type { ProjectEntry } from '@/constants/resume-data';
-import { projectFilters, projectMeta, type ProjectCategory } from '@/constants/site';
+import { useEffect, useRef, useState } from 'react';
+import { projectMeta } from '@/constants/site';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { FULL_MOTION, REDUCED_MOTION, gsap, useGSAP } from '@/lib/gsap';
 import { shownProjects } from '@/lib/projects';
 
-type Filter = 'all' | ProjectCategory;
 type TiltNode = HTMLElement & { vanillaTilt?: { destroy: () => void } };
 
 const projects = shownProjects;
-const inFilter = (p: ProjectEntry, f: Filter) => f === 'all' || (projectMeta[p.name]?.categories ?? []).includes(f);
 
 function ExternalLink({ href, children, className }: { href: string; children: React.ReactNode; className: string }) {
   return (
@@ -23,37 +20,38 @@ function ExternalLink({ href, children, className }: { href: string; children: R
 }
 
 export function ProjectsSection() {
-  const [filter, setFilter] = useState<Filter>('all');
   const [open, setOpen] = useState<number | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const firstRun = useRef(true);
 
-  const shown = useMemo(() => projects.map((p, i) => ({ p, i })).filter(({ p }) => inFilter(p, filter)), [filter]);
-
-  // GSAP: cards fan in one after another, on first scroll into view and again on every filter change.
+  // GSAP: cards fan in one after another, the first time the grid scrolls into view.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(FULL_MOTION, () => {
         const cards = gsap.utils.toArray<HTMLElement>('[data-card-wrap]', gridRef.current);
-        const from = { y: 36, opacity: 0, scale: 0.94 };
-        const to = { y: 0, opacity: 1, scale: 1, duration: 0.6, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity' };
-        if (firstRun.current) {
-          firstRun.current = false;
-          gsap.fromTo(cards, from, { ...to, scrollTrigger: { trigger: gridRef.current, start: 'top 85%', once: true } });
-        } else {
-          gsap.fromTo(cards, from, to);
-        }
+        gsap.fromTo(
+          cards,
+          { y: 36, opacity: 0, scale: 0.94 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            stagger: 0.07,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: gridRef.current, start: 'top 85%', once: true },
+          },
+        );
       });
       return () => mm.revert();
     },
-    { dependencies: [filter], scope: gridRef },
+    { scope: gridRef },
   );
 
   // vanilla-tilt: 3D tilt and glare on hover. Off for reduced motion and touch screens.
-  // Cards a filter hides are simply dropped (destroying a card mid-hover races the library's
-  // own timers); every instance is destroyed when the section unmounts or motion is reduced.
+  // Every instance is destroyed when the section unmounts or motion is reduced.
   const tilted = useRef(new Set<TiltNode>());
   useEffect(() => {
     const motionOK = !reduced && !window.matchMedia(REDUCED_MOTION).matches;
@@ -61,7 +59,6 @@ export function ProjectsSection() {
     let cancelled = false;
     import('vanilla-tilt').then(({ default: VanillaTilt }) => {
       if (cancelled || !gridRef.current) return;
-      tilted.current.forEach((n) => !n.isConnected && tilted.current.delete(n));
       const fresh = Array.from(gridRef.current.querySelectorAll<TiltNode>('[data-tilt-card]')).filter((n) => !n.vanillaTilt);
       if (!fresh.length) return;
       VanillaTilt.init(fresh, { max: 7, speed: 500, scale: 1.02, glare: true, 'max-glare': 0.14, 'glare-prerender': true, gyroscope: false });
@@ -70,7 +67,7 @@ export function ProjectsSection() {
     return () => {
       cancelled = true;
     };
-  }, [filter, reduced]);
+  }, [reduced]);
 
   useEffect(() => {
     const all = tilted.current;
@@ -90,38 +87,15 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="mx-auto max-w-page px-5 py-10 sm:px-8">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 id="projects-title" className="text-[34px] font-bold leading-tight text-ink sm:text-[40px]">
-            Projects
-          </h2>
-          <p className="mt-1.5 text-soft" aria-live="polite">
-            {shown.length} of {projects.length} shown. Open any card for the full story.
-          </p>
-        </div>
-        <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
-          {projectFilters.map((f) => {
-            const on = f.id === filter;
-            const count = projects.filter((p) => inFilter(p, f.id)).length;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setFilter(f.id)}
-                className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors ${
-                  on ? 'border-mint bg-mint text-mint-ink' : 'border-term-line text-fg hover:border-mint-strong hover:text-mint'
-                }`}
-              >
-                {f.label} · {count}
-              </button>
-            );
-          })}
-        </div>
+      <div className="mb-6">
+        <h2 id="projects-title" className="text-[34px] font-bold leading-tight text-ink sm:text-[40px]">
+          Projects
+        </h2>
+        <p className="mt-1.5 text-soft">{projects.length} projects. Open any card for the full story.</p>
       </div>
 
       <div ref={gridRef} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {shown.map(({ p, i }) => {
+        {projects.map((p, i) => {
           const badge = projectMeta[p.name]?.badge;
           return (
             <div key={p.name} data-card-wrap className="flex">
